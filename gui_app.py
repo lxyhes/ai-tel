@@ -44,14 +44,26 @@ class VoiceAssistantGUI:
         if 'openai' in self.settings:
             try:
                 self.models['OpenAI'] = GPTBot(self.settings['openai'])
+                print("✅ OpenAI 模型加载成功")
             except Exception as e:
-                print(f"OpenAI 初始化失败: {e}")
+                print(f"⚠️ OpenAI 初始化失败: {e}")
         
         if 'ollama' in self.settings:
             try:
-                self.models['Ollama'] = OllamaBot(self.settings['ollama'])
+                # 测试 Ollama 连接
+                ollama_bot = OllamaBot(self.settings['ollama'])
+                # 简单测试是否能连接
+                import requests
+                test_url = f"{self.settings['ollama'].get('base_url', 'http://localhost:11434')}/api/tags"
+                response = requests.get(test_url, timeout=2)
+                if response.status_code == 200:
+                    self.models['Ollama'] = ollama_bot
+                    print("✅ Ollama 模型加载成功")
+                else:
+                    print(f"⚠️ Ollama 服务响应异常: {response.status_code}")
             except Exception as e:
-                print(f"Ollama 初始化失败: {e}")
+                print(f"⚠️ Ollama 初始化失败: {e}")
+                print("   提示: 请确保 Ollama 已启动并拉取了相应模型")
         
         if not self.models:
             messagebox.showerror("错误", "至少需要配置一个大模型服务！")
