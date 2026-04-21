@@ -1,8 +1,8 @@
 {
     "porcupine": {
         "access_key": "xxxxxxxxxxxx",
-        "keywords": [],
-        "keyword_paths": ["ppn/hello-model_en_windows_v2_1_0.ppn"],
+        "keywords": ["hey google"],
+        "keyword_paths": [],
         "sensitivities": [0.5]
     },
     "nlp_service": {
@@ -13,5 +13,11 @@
     },
     "openai": {
         "api_key": "xxxxxxxxxxxx"
-    } 
+    },
+    "ollama": {
+        "base_url": "http://localhost:11434",
+        "model": "gemma2:2b",
+        "temperature": 0.5,
+        "max_tokens": 1024
+    }
 }

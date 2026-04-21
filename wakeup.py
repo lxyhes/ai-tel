@@ -11,9 +11,9 @@ class WakeupHandler():
         self.pa = pyaudio.PyAudio()
         self.porcupine = pvporcupine.create(
             access_key=access_key,
-            keywords=settings['keywords'] if settings['keywords'] else False,
+            keywords=settings['keywords'] if settings['keywords'] else None,
             keyword_paths=[os.path.join(resource_path, model_name)
-                           for model_name in settings['keyword_paths']] if settings['keyword_paths'] else False,
+                           for model_name in settings['keyword_paths']] if settings['keyword_paths'] else None,
             sensitivities=settings['sensitivities'] if settings['sensitivities'] else [
                 0.5]
         )
